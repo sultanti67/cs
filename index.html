@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS2 TACTICS HUB — Раскидки, спавн-смоки, коллы и лайфхаки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">CS2</span>
+        <span class="brand-text">TACTICS<span>HUB</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#lineups" class="nav-link active" data-section="lineups">Раскидки и спавны</a>
+        <a href="#calls" class="nav-link" data-section="calls">Коллы на раунд</a>
+        <a href="#lifehacks" class="nav-link" data-section="lifehacks">Лайфхаки</a>
+        <a href="#practice" class="nav-link" data-section="practice">Конфиг и экономика</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input type="text" id="globalSearch" placeholder="Поиск: окно, мираж, форс..." autocomplete="off" />
+        </div>
+        <button id="favoritesToggleBtn" class="btn-icon" title="Избранное" aria-label="Открыть избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span id="favoritesCount" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          АКТУАЛЬНО ДЛЯ COUNTER-STRIKE 2 • PREMIER & FACEIT
+        </div>
+        <h1>Тактический справочник <span class="accent">CS2</span>: спавн-смоки, коллы и лайфхаки</h1>
+        <p class="hero-subtitle">
+          Интерактивные радары с инста-смоками со спавнов, готовые коллы для IGL под любую экономику, рабочие фишки субтика и конфиг для тренировки гранат в один клик.
+        </p>
+        <div class="hero-cta">
+          <a href="#lineups" class="btn btn-primary">Выбрать карту и раскидку</a>
+          <button id="randomCallHeroBtn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            Случайный колл на раунд
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-stats-card">
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-num" id="statMaps">6</span>
+            <span class="stat-label">Карт активного пула</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="statLineups">0</span>
+            <span class="stat-label">Раскидок и инста-смоков</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="statCalls">0</span>
+            <span class="stat-label">Коллов на раунд</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="statHacks">0</span>
+            <span class="stat-label">Лайфхаков CS2</span>
+          </div>
+        </div>
+        <div class="quick-maps">
+          <span class="quick-maps-label">Быстрый переход к карте:</span>
+          <div id="heroMapPills" class="map-pills"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <!-- SECTION 1: LINEUPS & SPAWN SMOKES -->
+    <section id="lineups" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">01 // ТАКТИЧЕСКИЙ РАДАР</span>
+          <h2>Раскидки и инста-смоки со спавнов</h2>
+          <p>Кликай на точки на радаре или выбирай карточки ниже. Для инста-смоков доступны команды <code>setpos</code> для мгновенной тренировки.</p>
+        </div>
+      </div>
+
+      <!-- Map Selector Tabs -->
+      <div id="mapTabs" class="map-tabs" role="tablist" aria-label="Выбор карты"></div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group" id="sideFilters">
+          <button class="filter-chip active" data-side="all">Все стороны</button>
+          <button class="filter-chip chip-t" data-side="T">T-Side (Атака)</button>
+          <button class="filter-chip chip-ct" data-side="CT">CT-Side (Защита)</button>
+        </div>
+
+        <div class="filter-group" id="grenadeFilters">
+          <button class="filter-chip active" data-type="all">Все гранаты</button>
+          <button class="filter-chip" data-type="spawn-smoke">⚡ Спавн-смоки</button>
+          <button class="filter-chip" data-type="smoke">☁️ Смоки</button>
+          <button class="filter-chip" data-type="flash">⚡ Флешки</button>
+          <button class="filter-chip" data-type="molotov">🔥 Молики</button>
+        </div>
+      </div>
+
+      <!-- Radar + Lineup Cards Split -->
+      <div class="lineups-workspace">
+        <div class="radar-panel">
+          <div class="radar-header">
+            <div>
+              <h3 id="radarMapTitle">de_mirage</h3>
+              <span id="radarMapSubtitle" class="muted">Интерактивная схема ключевых точек и траекторий</span>
+            </div>
+            <div class="radar-legend">
+              <span class="legend-item"><i class="dot dot-spawn"></i>Спавн-смок</span>
+              <span class="legend-item"><i class="dot dot-smoke"></i>Смок</span>
+              <span class="legend-item"><i class="dot dot-flash"></i>Флеш</span>
+              <span class="legend-item"><i class="dot dot-molly"></i>Молик</span>
+            </div>
+          </div>
+
+          <div class="radar-stage" id="radarStage">
+            <!-- SVG Radar injected by JS -->
+          </div>
+
+          <div class="radar-footer">
+            <span class="muted">Подсказка: наведи на маркер, чтобы увидеть траекторию броска, и кликни для инструкции.</span>
+          </div>
+        </div>
+
+        <div class="lineup-list-panel">
+          <div class="panel-subheader">
+            <span>Найденные раскидки: <strong id="lineupResultCount">0</strong></span>
+            <span class="muted">Клик по карточке — подробный разбор</span>
+          </div>
+          <div id="lineupGrid" class="lineup-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ROUND CALLS / IGL PLAYBOOK -->
+    <section id="calls" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">02 // IGL PLAYBOOK</span>
+          <h2>Коллы на раунд и готовые тактики</h2>
+          <p>Структурированные коллы для капитана: роли, тайминги, нужная утилита и план действий под пистолетки, форсы и фулл-бай.</p>
+        </div>
+        <button id="randomCallBtn" class="btn btn-accent">
+          🎲 Подобрать колл под фильтр
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="callMapFilters"></div>
+        <div class="filter-group" id="callEconFilters">
+          <button class="filter-chip active" data-econ="all">Любой бай</button>
+          <button class="filter-chip" data-econ="pistol">Пистолетка</button>
+          <button class="filter-chip" data-econ="force">Форс / Эко</button>
+          <button class="filter-chip" data-econ="full">Фулл-бай</button>
+        </div>
+        <div class="filter-group" id="callSideFilters">
+          <button class="filter-chip active" data-cside="all">T & CT</button>
+          <button class="filter-chip chip-t" data-cside="T">T-Side</button>
+          <button class="filter-chip chip-ct" data-cside="CT">CT-Side</button>
+        </div>
+      </div>
+
+      <div id="callsGrid" class="calls-grid"></div>
+    </section>
+
+    <!-- SECTION 3: LIFEHACKS & CS2 MECHANICS -->
+    <section id="lifehacks" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">03 // МЕХАНИКИ И ФИШКИ</span>
+          <h2>Лайфхаки для CS2</h2>
+          <p>Неочевидные фишки, которые реально выигрывают раунды: работа с дымом, тайминги, звук, мувмент и микро-моменты.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="hackCategoryFilters">
+          <button class="filter-chip active" data-hcat="all">Все категории</button>
+          <button class="filter-chip" data-hcat="utility">Гранаты и дым</button>
+          <button class="filter-chip" data-hcat="movement">Стрельба и мувмент</button>
+          <button class="filter-chip" data-hcat="gamesense">Геймсенс и тайминги</button>
+          <button class="filter-chip" data-hcat="settings">Настройки и бинды</button>
+        </div>
+      </div>
+
+      <div id="lifehacksGrid" class="lifehacks-grid"></div>
+    </section>
+
+    <!-- SECTION 4: PRACTICE CONFIG & ECONOMY HELPER -->
+    <section id="practice" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">04 // ИНСТРУМЕНТЫ ИГРОКА</span>
+          <h2>Конфиг для тренировки гранат и калькулятор экономики</h2>
+          <p>Скопируй готовый конфиг в консоль локального сервера или быстро проверь, стоит ли делать форс/эко.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Practice Config Card -->
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <div>
+              <h3>Конфиг тренировки раскидок (CS2)</h3>
+              <p class="muted">Бесконечные гранаты, камера падения смока, повтор броска и noclip.</p>
+            </div>
+            <button id="copyPracCfgBtn" class="btn btn-primary btn-sm">Копировать всё</button>
+          </div>
+
+          <div class="cfg-options">
+            <label class="toggle-check">
+              <input type="checkbox" id="cfgPip" checked />
+              <span>Камера приземления гранаты (PiP)</span>
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="cfgBinds" checked />
+              <span>Бинды: <code>Alt</code> noclip, <code>N</code> повтор гранаты</span>
+            </label>
+            <label class="toggle-check">
+              <input type="checkbox" id="cfgGod" checked />
+              <span>Бессмертие и кик ботов</span>
+            </label>
+          </div>
+
+          <pre id="pracCfgOutput" class="code-block"></pre>
+        </div>
+
+        <!-- Economy Calculator Card -->
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <div>
+              <h3>Калькулятор экономики и луз-бонуса</h3>
+              <p class="muted">Посчитай, сколько денег будет в следующем раунде и какую сумму можно потратить на эко.</p>
+            </div>
+          </div>
+
+          <div class="econ-form">
+            <div class="form-row">
+              <label for="econCurrent">Текущие деньги ($)</label>
+              <input type="number" id="econCurrent" value="2400" min="0" max="16000" step="50" />
+            </div>
+            <div class="form-row">
+              <label for="econLossLevel">Серия поражений (Loss Bonus)</label>
+              <select id="econLossLevel">
+                <option value="1400">1 поражение ($1400)</option>
+                <option value="1900" selected>2 поражения ($1900)</option>
+                <option value="2400">3 поражения ($2400)</option>
+                <option value="2900">4 поражения ($2900)</option>
+                <option value="3400">5+ поражений ($3400 макс.)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="econSide">Сторона (цель на фулл-бай)</label>
+              <select id="econSide">
+                <option value="T">T-Side (AK + броня + гранаты ≈ $4300)</option>
+                <option value="CT">CT-Side (M4 + броня + кит + гранаты ≈ $4900)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="econ-results" id="econResults">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CS2 TACTICS HUB</strong> — интерактивный справочник по раскидкам, спавн-смокам, коллам и лайфхакам.
+      </div>
+      <div class="muted">Горячие клавиши: <code>/</code> — поиск, <code>Esc</code> — закрыть окно</div>
+    </div>
+  </footer>
+
+  <!-- Lineup Detail Modal -->
+  <div id="lineupModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div id="modalBadges" class="badge-row"></div>
+          <h3 id="modalTitle">Название раскидки</h3>
+        </div>
+        <div class="modal-header-actions">
+          <button id="modalFavBtn" class="btn-icon" title="В избранное" aria-label="Добавить в избранное">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+          <button id="modalCloseBtn" class="btn-icon" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-aim-box" id="modalAimVisual"></div>
+
+        <div class="modal-steps">
+          <h4>Пошаговое выполнение</h4>
+          <ol id="modalStepsList"></ol>
+
+          <div id="modalSetposBox" class="setpos-box" hidden>
+            <div class="setpos-header">
+              <span>Команда телепортации на спавн / точку (для тренировки):</span>
+              <button id="copySetposBtn" class="btn btn-sm btn-secondary">Копировать</button>
+            </div>
+            <code id="modalSetposCode"></code>
+          </div>
+
+          <div class="pro-tip-box">
+            <strong>💡 Совет про-игроков:</strong>
+            <p id="modalProTip"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer -->
+  <div id="favoritesDrawer" class="drawer-backdrop" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>⭐ Избранное</h3>
+        <button id="closeDrawerBtn" class="btn-icon" aria-label="Закрыть избранное">✕</button>
+      </div>
+      <div id="favoritesContent" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
